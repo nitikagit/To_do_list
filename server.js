@@ -14,9 +14,9 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 // In-memory storage for todos (in a real app, you'd use a database)
 let todos = [
-    { id: 1, text: 'Learn Node.js', completed: false },
-    { id: 2, text: 'Build a todo app', completed: false },
-    { id: 3, text: 'Deploy to production', completed: false }
+    { id: 1, text: 'Learn Node.js', completed: false, date: '2024-01-15' },
+    { id: 2, text: 'Build a todo app', completed: false, date: '2024-01-20' },
+    { id: 3, text: 'Deploy to production', completed: false, date: '2024-01-25' }
 ];
 
 let nextId = 4;
@@ -27,7 +27,7 @@ app.get('/api/todos', (req, res) => {
 });
 
 app.post('/api/todos', (req, res) => {
-    const { text } = req.body;
+    const { text, date } = req.body;
     if (!text || text.trim() === '') {
         return res.status(400).json({ error: 'Todo text is required' });
     }
@@ -35,7 +35,8 @@ app.post('/api/todos', (req, res) => {
     const newTodo = {
         id: nextId++,
         text: text.trim(),
-        completed: false
+        completed: false,
+        date: date || null
     };
     
     todos.push(newTodo);
@@ -44,7 +45,7 @@ app.post('/api/todos', (req, res) => {
 
 app.put('/api/todos/:id', (req, res) => {
     const { id } = req.params;
-    const { text, completed } = req.body;
+    const { text, completed, date } = req.body;
     
     const todoIndex = todos.findIndex(todo => todo.id === parseInt(id));
     if (todoIndex === -1) {
@@ -53,6 +54,7 @@ app.put('/api/todos/:id', (req, res) => {
     
     if (text !== undefined) todos[todoIndex].text = text.trim();
     if (completed !== undefined) todos[todoIndex].completed = completed;
+    if (date !== undefined) todos[todoIndex].date = date;
     
     res.json(todos[todoIndex]);
 });

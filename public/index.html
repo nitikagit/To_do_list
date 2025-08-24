@@ -23,10 +23,42 @@
                     maxlength="100"
                     required
                 >
+                <input 
+                    type="date" 
+                    id="todoDate" 
+                    class="date-input"
+                >
                 <button type="submit" class="add-btn">
                     <i class="fas fa-plus"></i> Add
                 </button>
             </form>
+        </div>
+
+        <div class="calendar-section">
+            <div class="calendar-header">
+                <button id="prevMonth" class="calendar-nav-btn">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <h2 id="currentMonth">January 2024</h2>
+                <button id="nextMonth" class="calendar-nav-btn">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            
+            <div class="calendar-grid">
+                <div class="calendar-weekdays">
+                    <div>Sun</div>
+                    <div>Mon</div>
+                    <div>Tue</div>
+                    <div>Wed</div>
+                    <div>Thu</div>
+                    <div>Fri</div>
+                    <div>Sat</div>
+                </div>
+                <div id="calendarDays" class="calendar-days">
+                    <!-- Calendar days will be dynamically generated -->
+                </div>
+            </div>
         </div>
 
         <div class="todo-stats">
@@ -38,6 +70,8 @@
             <button class="filter-btn active" data-filter="all">All</button>
             <button class="filter-btn" data-filter="active">Active</button>
             <button class="filter-btn" data-filter="completed">Completed</button>
+            <button class="filter-btn" data-filter="today">Today</button>
+            <button class="filter-btn" data-filter="overdue">Overdue</button>
         </div>
 
         <ul id="todoList" class="todo-list">
